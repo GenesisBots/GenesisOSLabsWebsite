@@ -365,6 +365,167 @@
       border-left: 1px solid var(--brand-blue);
     }
 
+    .arcade-feature {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(12.5rem, 0.8fr);
+      gap: var(--space-4) var(--space-5);
+      align-items: center;
+      background: var(--brand-black);
+      color: var(--brand-white);
+      border: 1px solid var(--brand-blue);
+      padding: var(--space-4);
+      scroll-margin-top: calc(var(--header-height, 4rem) + 0.75rem);
+      transition: border-color 0.2s ease;
+    }
+
+    .arcade-feature:hover,
+    .arcade-feature:focus-within {
+      border-color: var(--brand-blue-on-dark);
+    }
+
+    .arcade-feature__copy,
+    .arcade-feature__media {
+      min-width: 0;
+    }
+
+    #genesisos-arcade .section__title {
+      margin: 0 0 var(--space-2);
+      color: var(--brand-white);
+    }
+
+    .arcade-feature__copy p {
+      margin: 0 0 var(--space-3);
+      max-width: 40rem;
+      color: var(--brand-white);
+    }
+
+    .arcade-feature__copy .arcade-feature__subtitle {
+      margin: 0 0 var(--space-4);
+      max-width: 36rem;
+      font-family: "Manrope", sans-serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--brand-blue-on-dark);
+    }
+
+    .arcade-feature__media {
+      margin: 0;
+      justify-self: end;
+      width: 100%;
+      max-width: 26rem;
+      border: 1px solid var(--brand-blue);
+      background: var(--brand-black);
+      padding: var(--space-2);
+    }
+
+    .arcade-feature__media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .arcade-feature__card {
+      display: grid;
+      grid-template-columns: minmax(7.25rem, max-content) minmax(0, 1fr);
+      margin: var(--space-4) 0 0;
+      border: 1px solid var(--brand-blue);
+      background: var(--brand-black);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .arcade-feature__card:hover,
+    .arcade-feature__card:focus-within {
+      background: var(--brand-blue);
+    }
+
+    .arcade-feature__card dt,
+    .arcade-feature__card dd {
+      margin: 0;
+      padding: var(--space-3) var(--space-4);
+      border-top: 1px solid var(--brand-blue);
+    }
+
+    .arcade-feature__card dt:first-child,
+    .arcade-feature__card dd:nth-child(2) {
+      border-top: none;
+    }
+
+    .arcade-feature__card:hover dt,
+    .arcade-feature__card:hover dd,
+    .arcade-feature__card:focus-within dt,
+    .arcade-feature__card:focus-within dd {
+      border-top-color: var(--brand-white);
+    }
+
+    .arcade-feature__card dt {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-blue-on-dark);
+    }
+
+    .arcade-feature__card dd {
+      font-family: "Manrope", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--brand-white);
+    }
+
+    .arcade-feature__card:hover dt,
+    .arcade-feature__card:focus-within dt {
+      color: var(--brand-white);
+    }
+
+    .arcade-feature__actions {
+      margin-top: var(--space-4);
+    }
+
+    #genesisos-arcade a.btn,
+    #genesisos-arcade a.btn:hover,
+    #genesisos-arcade a.btn:focus-visible,
+    #genesisos-arcade a.btn:visited {
+      text-decoration: none;
+    }
+
+    #genesisos-arcade a.btn--primary,
+    #genesisos-arcade a.btn--primary:visited {
+      background: var(--brand-blue);
+      color: var(--brand-white);
+      border-color: var(--brand-blue-on-dark);
+    }
+
+    #genesisos-arcade a.btn--primary:hover,
+    #genesisos-arcade a.btn--primary:focus-visible {
+      background: var(--brand-white);
+      color: var(--brand-blue);
+      border-color: var(--brand-white);
+    }
+
+    #genesisos-arcade a.btn--secondary,
+    #genesisos-arcade a.btn--secondary:visited {
+      background: transparent;
+      color: var(--brand-white);
+      border-color: var(--brand-white);
+    }
+
+    #genesisos-arcade a.btn--secondary:hover,
+    #genesisos-arcade a.btn--secondary:focus-visible {
+      background: var(--brand-white);
+      color: var(--brand-blue);
+      border-color: var(--brand-white);
+    }
+
+    #genesisos-arcade a.btn:focus-visible {
+      outline: 2px solid var(--brand-white);
+      outline-offset: 3px;
+    }
+
     @media (max-width: 768px) {
       main .genesis-info-section .genesis-inline-image {
         max-width: 100%;
@@ -375,6 +536,15 @@
     @media (max-width: 960px) {
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .arcade-feature {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .arcade-feature__media {
+        max-width: none;
+        justify-self: stretch;
       }
 
       .audience-grid,
@@ -422,6 +592,25 @@
       .how-steps,
       .trust-items {
         grid-template-columns: 1fr;
+      }
+
+      .arcade-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .arcade-feature__media {
+        order: -1;
+        max-width: none;
+        justify-self: stretch;
+      }
+
+      .arcade-feature__actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .arcade-feature__actions .btn {
+        width: 100%;
       }
 
       .research-launch .btn-group {
@@ -616,6 +805,35 @@
           <p>Publication‑grade intelligence distilled from our GBot Agents & PDFs printed using a local GPU.</p>
           <a href="Research.html">Learn More</a>
         </div>
+
+        <section class="arcade-feature" id="genesisos-arcade" aria-labelledby="genesisos-arcade-title">
+          <div class="arcade-feature__copy">
+            <h3 id="genesisos-arcade-title" class="section__title">GenesisOS Arcade</h3>
+            <p class="arcade-feature__subtitle">Play. Earn. Explore.</p>
+            <p>GenesisOS Arcade brings browser-based gaming into the GenesisOS ecosystem.</p>
+            <p>Frontier Trail is the first playable experience, with future games sharing progression, rewards, marketplace integrations and community-driven economies.</p>
+            <p>Built on Algorand infrastructure and designed to support Genesis Coin (GCoin), the arcade represents the next phase of interactive digital experiences inside GenesisOS Labs.</p>
+            <dl class="arcade-feature__card" aria-label="GenesisOS Arcade details">
+              <dt>Featured Game</dt>
+              <dd>Frontier Trail</dd>
+              <dt>Powered By</dt>
+              <dd>Algorand & GGamingOS</dd>
+              <dt>Economy</dt>
+              <dd>Genesis Coin (GCoin)</dd>
+              <dt>Status</dt>
+              <dd>DemoNet Prototype</dd>
+              <dt>Future</dt>
+              <dd>Cross-Game On-Chain Rewards</dd>
+            </dl>
+            <div class="btn-group arcade-feature__actions">
+              <a class="btn btn--primary" href="Arcade.html">Visit Arcade</a>
+              <a class="btn btn--secondary" href="games/frontier-trail/">Play Frontier Trail</a>
+            </div>
+          </div>
+          <figure class="arcade-feature__media">
+            <img src="assets/img/Frontier%20Trail/cabinet.jpg" width="1800" height="1800" alt="Frontier Trail cabinet artwork. The full poster is shown, from the title rope to the company on the road." loading="lazy" decoding="async">
+          </figure>
+        </section>
       </div>
     </div>
   </section>
