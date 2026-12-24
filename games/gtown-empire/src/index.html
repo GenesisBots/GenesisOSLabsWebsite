@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GTown Empire</title>
+  <script>
+    (function () {
+      var allowed = { genesis: 1, ledger: 1, night: 1, harbor: 1 };
+      var id = "genesis";
+      try {
+        var stored = localStorage.getItem("gos_gtown_empire_theme");
+        if (allowed[stored]) id = stored;
+      } catch (e) {}
+      document.documentElement.dataset.theme = id;
+    })();
+  </script>
+  <link rel="stylesheet" href="./shell.css?v=116" />
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="./app.js?v=116"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Genesis Miners: The Forgotten Path Beta | GenesisOS Labs</title>
+  <meta name="description" content="Genesis Miners: The Forgotten Path Beta. Dig the claim, bank the ore, and explore the ruins." />
+  <link rel="canonical" href="https://genesisoslabs.com/games/genesis-miner/" />
+  <link rel="icon" href="./UI/cabinet.jpg?v=fp1" />
+  <link rel="stylesheet" href="./src/game.css?v=branded-gcoin-camp-20261224" />
+  <script src="/runtime/arcade-telemetry.js"></script>
+  <style>
+    .arcade-return { margin: 0; padding: 10px 16px 0; font: 700 14px "Iowan Old Style", Palatino, Georgia, serif; }
+    .arcade-return a { color: #e8c36a; display: inline-flex; align-items: center; min-height: 44px; }
+  </style>
+</head>
+<body>
+  <p class="arcade-return"><a href="../../Arcade.html">Back to the arcade</a></p>
+  <main id="miner">
+    <section class="screen">
+      <header class="marquee">
+        <p class="brand">Genesis Arcade</p>
+        <h1>Genesis Miners: The Forgotten Path</h1>
+      </header>
+      <section id="door" class="door-panel" aria-labelledby="door-title">
+        <h2 id="door-title">The claim</h2>
+        <p id="door-status" role="status"></p>
+        <p id="door-detail" class="hint"></p>
+        <p id="door-built" class="hint"></p>
+        <p id="door-time" class="hint"></p>
+        <p id="door-warn" class="hint" role="alert"></p>
+        <div id="door-confirm" hidden>
+          <p id="door-ask"></p>
+          <div class="row">
+            <button type="button" id="door-no" class="primary">Keep this claim</button>
+            <button type="button" id="door-yes">Replace the claim</button>
+          </div>
+        </div>
+        <div id="door-actions" class="row">
+          <button type="button" id="door-continue" class="primary">Continue</button>
+          <button type="button" id="door-backup">Continue the stored copy</button>
+          <button type="button" id="door-new">New Claim</button>
+        </div>
+      </section>
+      <div class="bezel" hidden>
+        <canvas id="shaft" width="480" height="544" aria-label="Surface camp and mine shaft"></canvas>
+      </div>
+    </section>
+    <section id="camp" aria-label="Score" hidden>
+      <section id="now" class="now">
+        <p id="region-name">Surface Camp</p>
+        <p id="aim" class="now-job"></p>
+        <p id="mission-next"></p>
+        <div id="pick-meters">
+          <p id="core-progress"></p>
+          <div class="meter" aria-hidden="true"><span id="core-meter"></span></div>
+          <p id="bank-progress"></p>
+          <div class="meter" aria-hidden="true"><span id="bank-meter"></span></div>
+          <p id="remain-progress"></p>
+        </div>
+        <p id="camp-hint" class="hint"></p>
+        <button type="button" id="now-act" class="primary" data-act="copper-pick">Forge copper pick</button>
+        <p id="notice" class="now-note" role="status"></p>
+        <p id="save-status" class="hint" role="status"></p>
+      </section>
+      <section id="carry" class="card carry">
+        <p id="hud-kit">
+          <span>Pick <strong id="hud-pick">Starter pick</strong></span>
+          <span>Lantern <strong id="hud-lamp">Starter lamp</strong></span>
+          <span>Depth <strong id="carry-depth">0</strong></span>
+          <span>Sack <strong id="carry-sack">0/8</strong></span>
+          <span>Camp <strong id="hud-camp">No camp set</strong></span>
+        </p>
+        <p id="carry-bank" class="hint"></p>
+      </section>
+      <details id="log-fold">
+        <summary>Log</summary>
+        <p id="region-exit" class="hint"></p>
+        <ol id="feed"><li class="empty">The log is quiet.</li></ol>
+        <p class="hint" id="finds"></p>
+      </details>
+      <details id="later">
+        <summary>Later</summary>
+        <p class="hint">Crafts. The button names what is still missing.</p>
+        <p class="rank-note">Gold outranks silver. Silver outranks copper.</p>
+      <section class="card" id="storehouse">
+        <h2>Storehouse</h2>
+        <p class="craft-guide" id="storehouse-guide"></p>
+        <p class="rank-note" id="storehouse-cost">24 copper. More than one full sack. Discover silver, then build it at Surface Camp.</p>
+        <p class="storehouse-progress" id="storehouse-progress">0 / 24 copper banked</p>
+        <div class="meter" aria-hidden="true"><span id="storehouse-meter"></span></div>
+        <button type="button" data-act="storehouse" id="storehouse-build">Build Storehouse</button>
+      </section>
+      <section class="card" id="bench">
+        <h2>Pickaxe Bench</h2>
+        <p class="craft-guide" id="bench-guide"></p>
+        <p class="rank-note" id="bench-cost">24 silver. Stone takes one hit. Reach depth 96.</p>
+        <p class="storehouse-progress" id="bench-progress">0 / 24 silver banked</p>
+        <div class="meter" aria-hidden="true"><span id="bench-meter"></span></div>
+        <button type="button" data-act="bench" id="bench-build">Forge silver pick</button>
+      </section>
+      <section class="card locked" id="signal">
+        <h2>Signal Post</h2>
+        <p class="craft-guide" id="signal-guide"></p>
+        <p class="rank-note" id="signal-cost">12 gold. A station for the Ancient Signal.</p>
+        <p class="storehouse-progress" id="signal-progress">0 / 12 gold banked</p>
+        <div class="meter" aria-hidden="true"><span id="signal-meter"></span></div>
+        <button type="button" data-act="signal" id="signal-build" disabled>Locked</button>
+      </section>
+      <section class="card locked" id="archive">
+        <h2>Archive</h2>
+        <p class="craft-guide" id="archive-guide"></p>
+        <p class="rank-note" id="archive-cost">Unknown Material at depth 144. Raise the Archive at Surface Camp. The door stays shut.</p>
+        <p class="storehouse-progress" id="archive-progress">0 / 1 Unknown Material</p>
+        <div class="meter" aria-hidden="true"><span id="archive-meter"></span></div>
+        <button type="button" data-act="archive" id="archive-build" disabled>Locked</button>
+      </section>
+      <section class="card" id="picks">
+        <h2>Picks</h2>
+        <p class="craft-guide" id="copper-guide"></p>
+        <p id="pick-name">Starter pick</p>
+        <p class="rank-note" id="pick-cost">24 copper. Copper breaks in one hit.</p>
+        <button type="button" data-act="copper-pick" id="copper-pick">Forge copper pick</button>
+        <p class="craft-guide" id="gold-guide"></p>
+        <button type="button" data-act="gold-pick" id="gold-pick">Forge gold pick</button>
+      </section>
+      <section class="card locked" id="smelter">
+        <h2>Smelter</h2>
+        <p class="craft-guide" id="smelter-guide"></p>
+        <p class="rank-note" id="smelter-cost">8 copper and 4 silver. Three ore becomes one bar. Bank the ore, then press Smelt. A bar takes two seconds.</p>
+        <p class="storehouse-progress" id="smelter-progress">Waiting on the blueprint.</p>
+        <div class="meter" aria-hidden="true"><span id="smelter-meter"></span></div>
+        <button type="button" data-act="smelter" id="smelter-build" disabled>Locked</button>
+        <div class="row">
+          <button type="button" data-act="smelt-copper" id="smelt-copper" disabled>Smelt copper</button>
+          <button type="button" data-act="smelt-silver" id="smelt-silver" disabled>Smelt silver</button>
+          <button type="button" data-act="smelt-gold" id="smelt-gold" disabled>Smelt gold</button>
+        </div>
+        <p class="rank-note" id="bar-stock">0 copper bars, 0 silver bars, 0 gold bars</p>
+      </section>
+      <section class="card locked" id="bound">
+        <h2>Bound Sack</h2>
+        <p class="craft-guide" id="bound-guide"></p>
+        <p class="rank-note" id="bound-cost">4 copper bars. The sack holds 12.</p>
+        <button type="button" data-act="bound" id="bound-build" disabled>Locked</button>
+      </section>
+      <section class="card locked" id="plate">
+        <h2>Smelted Plate</h2>
+        <p class="craft-guide" id="plate-guide"></p>
+        <p class="rank-note" id="plate-cost">3 silver bars. A plate for the camp log. The Works stay shut.</p>
+        <button type="button" data-act="plate" id="plate-build" disabled>Locked</button>
+      </section>
+      <section class="card locked" id="lantern">
+        <h2>Copper lantern</h2>
+        <p class="craft-guide" id="lantern-guide"></p>
+        <p class="rank-note" id="lantern-cost">8 copper. Ore shows through one layer of stone.</p>
+        <button type="button" data-act="lantern" id="lantern-build" disabled>Locked</button>
+      </section>
+      </details>
+      <div class="controls-wrap">
+        <div class="row nav-row">
+          <button type="button" id="survey-open">M Map</button>
+          <button type="button" id="pack-open">I Pack</button>
+          <button type="button" id="smelt-open-btn">F Smelting</button>
+        </div>
+        <div class="row">
+          <button type="button" data-act="bank">B Deposit</button>
+          <button type="button" data-act="travel">T Surface</button>
+          <button type="button" data-act="return">R Return to Camp</button>
+          <button type="button" data-act="camp">C Set Camp</button>
+        </div>
+        <div class="pad" aria-label="Controls">
+          <button type="button" data-act="left">A Left</button>
+          <button type="button" data-act="climb">W Climb</button>
+          <button type="button" data-act="right">D Right</button>
+          <button type="button" data-act="down">S Down</button>
+          <button type="button" class="primary dig" data-act="dig">Dig</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="sheet" hidden>
+    <div class="sheet-panel">
+      <p id="sheet-aim"></p>
+      <div class="sheet-tabs">
+        <button type="button" data-sheet="map">Map</button>
+        <button type="button" data-sheet="objective">Missions</button>
+        <button type="button" data-sheet="pack">Pack</button>
+        <button type="button" data-sheet="smelting">Smelting</button>
+        <button type="button" data-sheet="mysteries">Mysteries</button>
+        <button type="button" data-sheet="archive">Archive</button>
+        <button type="button" data-sheet="resources">Resources</button>
+        <button type="button" data-sheet="progress">Progress</button>
+      </div>
+      <div data-pane="map">
+        <p id="map-title">Claim Map</p>
+        <p id="map-here" class="hint"></p>
+        <div id="map-switch" class="sheet-tabs"></div>
+        <ol id="map-strip"></ol>
+        <canvas id="survey" width="165" height="435"></canvas>
+        <ul id="map-legend"></ul>
+        <ul id="map-markers"></ul>
+        <p id="map-detail" class="hint"></p>
+        <ul id="map-labels"></ul>
+        <ul id="sheet-places"></ul>
+        <div id="map-returns" class="sheet-tabs"></div>
+      </div>
+      <div data-pane="objective" hidden>
+        <div id="mission-card"></div>
+        <p id="mission-done-label">Done</p>
+        <ul id="mission-done"></ul>
+      </div>
+      <div data-pane="pack" hidden>
+        <h2>Backpack</h2>
+        <ul id="pack-sack"></ul>
+        <h2>Bank</h2>
+        <ul id="pack-bank"></ul>
+        <h2>Equipment</h2>
+        <ul id="pack-gear"></ul>
+        <h2>Found</h2>
+        <ul id="pack-found"></ul>
+      </div>
+      <div data-pane="smelting" hidden>
+        <div id="smelt-lock">
+          <h2 id="smelt-lock-title">SMELTING LOCKED</h2>
+          <p id="smelt-lock-lead">Build the Smelter at Surface Camp.</p>
+          <p id="smelt-lock-blueprint">Blueprint: Not yet</p>
+          <p id="smelt-lock-copper">Copper banked: 0 / 8</p>
+          <p id="smelt-lock-silver">Silver banked: 0 / 4</p>
+          <p id="smelt-lock-location">Location: Surface Camp</p>
+          <p id="smelt-lock-missing">Missing: the blueprint</p>
+          <button type="button" id="smelt-lock-build" data-act="" disabled>Locked</button>
+        </div>
+        <div id="smelt-open" hidden>
+          <h2 id="smelt-open-title">CAMP SMELTER</h2>
+          <p id="smelt-open-lead">Three banked ore become one bar.</p>
+          <p id="smelt-open-time">Processing time: two seconds.</p>
+          <p id="smelt-open-capacity">Queue capacity: 8 jobs.</p>
+          <p id="smelt-open-queue">Queue: 0 of 8. Processing: none. Waiting: 0.</p>
+          <p id="smelt-open-location">Location: Surface Camp</p>
+          <p id="smelt-open-gold">Gold smelting stops at the 2 bars the Works Gate needs.</p>
+          <section class="smelt-card" id="smelt-card-copper">
+            <h2>COPPER BARS</h2>
+            <p id="smelt-copper-purpose">Used to fit the Bound Sack.</p>
+            <p id="smelt-copper-ore">copper ore banked: 0</p>
+            <p id="smelt-copper-carried">copper ore carried: 0</p>
+            <p id="smelt-copper-bars">Copper bars: 0 owned + 0 queued / 4 needed</p>
+            <p id="smelt-copper-cost">Cost: 3 ore per bar</p>
+            <p id="smelt-copper-need">Remaining bars needed: 4</p>
+            <p id="smelt-copper-reason">Smelter not built.</p>
+            <button type="button" id="smelt-tab-copper" data-act="" disabled>Smelt Copper Bar</button>
+          </section>
+          <section class="smelt-card" id="smelt-card-silver">
+            <h2>SILVER BARS</h2>
+            <p id="smelt-silver-purpose">Used to set the Smelted Plate.</p>
+            <p id="smelt-silver-ore">silver ore banked: 0</p>
+            <p id="smelt-silver-carried">silver ore carried: 0</p>
+            <p id="smelt-silver-bars">Silver bars: 0 owned + 0 queued / 3 needed</p>
+            <p id="smelt-silver-cost">Cost: 3 ore per bar</p>
+            <p id="smelt-silver-need">Remaining bars needed: 3</p>
+            <p id="smelt-silver-reason">Smelter not built.</p>
+            <button type="button" id="smelt-tab-silver" data-act="" disabled>Smelt Silver Bar</button>
+          </section>
+          <section class="smelt-card" id="smelt-card-gold">
+            <h2>GOLD BARS</h2>
+            <p id="smelt-gold-purpose">Used to open the Works Gate.</p>
+            <p id="smelt-gold-ore">gold ore banked: 0</p>
+            <p id="smelt-gold-carried">gold ore carried: 0</p>
+            <p id="smelt-gold-bars">Gold bars: 0 owned + 0 queued / 2 needed</p>
+            <p id="smelt-gold-cost">Cost: 3 ore per bar</p>
+            <p id="smelt-gold-need">Remaining bars needed: 2</p>
+            <p id="smelt-gold-reason">Smelter not built.</p>
+            <button type="button" id="smelt-tab-gold" data-act="" disabled>Smelt Gold Bar</button>
+          </section>
+        </div>
+      </div>
+      <div data-pane="mysteries" hidden><ul id="sheet-mysteries"></ul></div>
+      <div data-pane="archive" hidden><ul id="sheet-archive"></ul></div>
+      <div data-pane="resources" hidden>
+        <ul>
+          <li>copper <span id="res-copper">0</span></li>
+          <li>silver <span id="res-silver">0</span></li>
+          <li>gold <span id="res-gold">0</span></li>
+          <li>copper bars <span id="res-copper-bars">0</span></li>
+          <li>silver bars <span id="res-silver-bars">0</span></li>
+          <li>gold bars <span id="res-gold-bars">0</span></li>
+        </ul>
+      </div>
+      <div data-pane="progress" hidden>
+        <ul>
+          <li id="prog-pick"></li>
+          <li id="prog-lamp"></li>
+          <li id="prog-sack"></li>
+          <li id="prog-built"></li>
+          <li id="prog-best"></li>
+        </ul>
+        <ul id="prog-marks"></ul>
+      </div>
+      <button type="button" id="sheet-close">Close</button>
+    </div>
+  </div>
+  <script type="module">
+    import { h as boot } from "../../runtime/launch-gate.js";
+    boot("genesisminer", () => import("./src/boot.js?v=branded-gcoin-camp-20261224"));
+  </script>
+</body>
+</html>

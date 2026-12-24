@@ -209,14 +209,48 @@
 
   .arcade-frame--cabinet img { aspect-ratio: 1; }
 
+  /* Official cover is square. Size it like the Frontier hero cabinet. */
+  #gtown .feature-layout,
+  #genesis-miner .feature-layout {
+    grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+    align-items: start;
+  }
+  #gtown .arcade-frame--cabinet,
+  #genesis-miner .arcade-frame--cabinet {
+    width: min(100%, 24rem);
+    justify-self: start;
+  }
+  #gtown,
+  #genesis-miner,
+  #featured { scroll-margin-top: 5.5rem; }
+
   .feature-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr); gap: var(--space-6); align-items: center; }
   .feature-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 
   .arcade-shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-    margin-top: var(--space-6);
+    gap: 1.5rem;
+    margin-top: 2.25rem;
+    width: 63.75%;
+    margin-inline: auto;
+  }
+
+  .arcade-shots .arcade-frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  #gtown .arcade-shots .shot-note {
+    margin: 0;
+    padding: 0.7rem 0.8rem 0.85rem;
+    color: var(--brand-white);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   /* =========================================================
@@ -239,25 +273,27 @@
   .soon { pointer-events: none; }
 
   /* =========================================================
-     5. DEMONET TICKER (unchanged)
+     5. ARCADE GCOIN PAYOUT STATUS (static zero state)
      ========================================================= */
   .demonet-band { background: var(--brand-black); color: var(--brand-white); border-top: 1px solid var(--brand-blue); border-bottom: 1px solid var(--brand-blue); }
   .demonet-head { width: min(100% - 2rem, 1120px); margin: 0 auto; padding: var(--space-5) 0 var(--space-4); }
-  .demonet-band h2 { margin: 0; color: var(--brand-white); }
+  .demonet-band h2 { margin: 0; color: var(--brand-white); letter-spacing: 0.04em; }
   .demonet-band .section__eyebrow { color: var(--brand-blue-on-dark); }
   .demonet-lead { margin: var(--space-3) 0 0; max-width: 40rem; color: var(--brand-white); }
+  .payout-total { margin: var(--space-4) 0 0; font-size: 1.25rem; font-weight: 800; color: var(--brand-white); }
+  .payout-note { margin: var(--space-2) 0 0; max-width: 40rem; color: var(--brand-white); }
   .demo-flags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
   .demo-flags li { border: 1px solid var(--brand-blue); color: var(--brand-blue-on-dark); padding: 0.35rem 0.7rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-  .ticker { width: 100%; overflow: hidden; border-top: 1px solid var(--brand-blue); background: var(--brand-black); }
-  .ticker-track { display: flex; width: max-content; animation: ticker-scroll 80s linear infinite; }
-  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
-  .ticker-list { display: flex; margin: 0; padding: 0; list-style: none; }
-  .tick { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.95rem 1.5rem; white-space: nowrap; border-right: 1px solid var(--brand-blue); font-size: 1rem; }
-  .tick-tag, .tick-game { color: var(--brand-blue-on-dark); font-weight: 800; }
-  .tick-tag { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  .tick-type { font-weight: 800; color: var(--brand-white); }
-  .tick-desc { color: var(--brand-white); }
-  @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .payout-status { width: min(100% - 2rem, 1120px); margin: 0 auto; border-top: 1px solid var(--brand-blue); background: var(--brand-black); }
+  .payout-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
+  .payout-game { min-width: 0; padding: var(--space-4) var(--space-4) var(--space-4) 0; border-right: 1px solid var(--brand-blue); }
+  .payout-game:last-child { border-right: 0; padding-right: 0; }
+  .payout-game:not(:first-child) { padding-left: var(--space-4); }
+  .payout-game p { margin: 0; overflow-wrap: anywhere; }
+  .payout-game__name { font-size: 1.125rem; font-weight: 800; color: var(--brand-white); }
+  .payout-game__paid { margin-top: var(--space-2); color: var(--brand-white); }
+  .payout-game__status { margin-top: var(--space-2); color: var(--brand-blue-on-dark); font-weight: 800; letter-spacing: 0.04em; }
+  .payout-foot { width: min(100% - 2rem, 1120px); margin: 0 auto; padding: var(--space-3) 0 var(--space-5); border-top: 1px solid var(--brand-blue); color: var(--brand-white); }
 
   /* =========================================================
      6. CLOSING CTA (shared .final-cta from neon.css + Arcade sizing)
@@ -269,12 +305,25 @@
      ========================================================= */
   @media (max-width: 960px) {
     .library { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .payout-games { grid-template-columns: 1fr; }
+    .payout-game,
+    .payout-game:not(:first-child),
+    .payout-game:last-child {
+      padding: var(--space-3) 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--brand-blue);
+    }
+    .payout-game:last-child { border-bottom: 0; }
   }
 
   @media (max-width: 800px) {
-    .platform-grid, .feature-layout { grid-template-columns: 1fr; }
+    .platform-grid, .feature-layout,
+    #gtown .feature-layout,
+    #genesis-miner .feature-layout { grid-template-columns: 1fr; }
     .arcade-frame--cabinet { width: min(100%, 22rem); justify-self: center; }
-    .arcade-shots { grid-template-columns: 1fr; gap: var(--space-4); }
+    #gtown .arcade-frame--cabinet,
+    #genesis-miner .arcade-frame--cabinet { justify-self: start; }
+    .arcade-shots { grid-template-columns: 1fr; gap: 1.125rem; }
   }
 
   @media (max-width: 560px) {
@@ -285,11 +334,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ticker-track, .arcade-page .btn { transition: none; animation: none; }
+    .arcade-page .btn { transition: none; animation: none; }
     .arcade-page .btn:active { transform: none; }
-    .ticker { overflow: visible; }
-    .ticker-track { flex-wrap: wrap; width: 100%; }
-    .ticker-list[aria-hidden="true"] { display: none; }
-    .tick { white-space: normal; width: 100%; }
   }
 }
