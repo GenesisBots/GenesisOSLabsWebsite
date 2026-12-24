@@ -434,6 +434,8 @@ button.primary {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 #later[open] > summary,
@@ -486,6 +488,14 @@ button.primary {
   background: #1c1611;
   border: 1px solid #8a6840;
   color: var(--ink);
+}
+
+#sheet-close {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
 }
 
 .sheet-tabs, .sheet-panel ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
@@ -665,19 +675,33 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
   .now-job { font-size: 20px; }
 }
 
+@media (max-width: 900px) {
+  button:focus-visible,
+  summary:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
 @media (min-width: 561px) and (max-width: 900px) and (orientation: portrait) {
-  html, body { overflow: hidden; }
+  html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+  }
   #miner {
-    height: 100dvh;
-    overflow: hidden;
-    grid-template-rows: auto minmax(0, 1fr);
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    grid-template-rows: auto auto;
   }
   #shaft { max-height: 18vh; }
   button { min-height: 48px; }
   #camp {
     min-height: 0;
-    max-height: 100%;
-    overflow: hidden;
+    max-height: none;
+    overflow: visible;
     display: flex;
     flex-direction: column;
   }
@@ -691,25 +715,31 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
   #hud-kit, #carry-bank { margin: 0; line-height: 1.3; }
   #log-fold, #later, .controls-wrap { flex: 0 0 auto; }
   #log-fold[open], #later[open] {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     min-height: 0;
-    overflow: auto;
+    overflow: visible;
   }
-  #miner:has(#later[open]) #shaft,
-  #miner:has(#log-fold[open]) #shaft { max-height: 12vh; }
-  #miner:has(#later[open]) #notice,
-  #miner:has(#later[open]) #carry,
-  #miner:has(#log-fold[open]) #notice,
-  #miner:has(#log-fold[open]) #carry { display: none; }
   .controls-wrap { position: static; gap: 4px; }
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
-  html, body { overflow: hidden; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    height: 100dvh;
+  }
   #miner {
     grid-template-columns: minmax(0, 1.35fr) minmax(250px, 340px);
     width: calc(100% - 8px);
-    height: 100dvh;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    max-height: 100%;
     box-sizing: border-box;
     gap: 8px;
     padding: 4px 0;
@@ -725,7 +755,9 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
   #camp {
     min-height: 0;
     max-height: 100%;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -742,18 +774,12 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
   #carry { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0 6px; order: 2; }
   #hud-kit, #carry-bank { margin: 0; line-height: 1.2; font-size: 11px; }
   #log-fold, #later { flex: 0 0 auto; min-height: 0; order: 2; }
-  #log-fold[open], #later[open] { flex: 1 1 auto; min-height: 0; overflow: auto; }
-  #miner:has(#later[open]) #notice,
-  #miner:has(#later[open]) #carry,
-  #miner:has(#log-fold[open]) #notice,
-  #miner:has(#log-fold[open]) #carry { display: none; }
-  #log-fold > summary, #later > summary { padding: 2px 8px; font-size: 12px; }
+  #log-fold[open], #later[open] { flex: 0 0 auto; min-height: 0; overflow: visible; }
+  #log-fold > summary, #later > summary { padding: 8px; font-size: 12px; min-height: 44px; }
   .controls-wrap {
     flex: 0 0 auto;
     order: 1;
-    position: sticky;
-    bottom: 0;
-    z-index: 3;
+    position: static;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 3px;
@@ -768,8 +794,8 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 3px;
   }
-  button { min-height: 36px; padding: 2px 4px; font-size: 12px; }
-  .pad .dig { min-height: 36px; }
+  button { min-height: 44px; padding: 2px 4px; font-size: 12px; }
+  .pad .dig { min-height: 44px; }
 }
 
 #reward-offer[hidden] { display: none !important; }
@@ -831,13 +857,18 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
 }
 
 @media (orientation: portrait) and (max-width: 560px) {
-  html, body { overflow: hidden; }
+  html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+  }
   #miner {
-    height: 100dvh;
-    overflow: hidden;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
     padding: 4px 0 0;
     gap: 4px;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
   }
   .marquee { margin: 0 0 4px; padding: 4px 8px 6px; }
   h1 { font-size: 20px; }
@@ -845,8 +876,8 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
   #shaft { max-height: 15dvh; }
   #camp {
     min-height: 0;
-    max-height: 100%;
-    overflow: hidden;
+    max-height: none;
+    overflow: visible;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -860,20 +891,13 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
   #now.discovery-open #notice { max-height: none; }
   #carry { padding: 4px 8px; }
   #hud-kit, #carry-bank { margin: 0; line-height: 1.25; }
+  #feed { max-height: none; }
   #log-fold, #later, #carry { flex: 0 0 auto; order: 2; min-height: 0; }
-  #log-fold[open], #later[open] { flex: 1 1 auto; overflow: auto; }
-  #miner:has(#later[open]) #shaft,
-  #miner:has(#log-fold[open]) #shaft { max-height: 9dvh; }
-  #miner:has(#later[open]) #notice,
-  #miner:has(#later[open]) #carry,
-  #miner:has(#log-fold[open]) #notice,
-  #miner:has(#log-fold[open]) #carry { display: none; }
+  #log-fold[open], #later[open] { flex: 0 0 auto; overflow: visible; }
   .controls-wrap {
     flex: 0 0 auto;
     order: 1;
-    position: sticky;
-    bottom: 0;
-    z-index: 3;
+    position: static;
     margin-top: 0;
     gap: 3px;
     padding-bottom: max(4px, env(safe-area-inset-bottom));

@@ -1,6 +1,6 @@
 import { loadSprites } from "./assets.js";
 import { ANCIENT_PACK, MILESTONES, findsText, oreDiscoveryNotice } from "./discoveries.js";
-import { draw, MINE_ROWS, SURFACE_ROWS, VIEW_COLS } from "./render.js?v=branded-gcoin-camp-20261224";
+import { draw, MINE_ROWS, SURFACE_ROWS, VIEW_COLS } from "./render.js?v=mobile-scroll-pickaxe-20261224";
 import { inspectClaim, restoreBackup, writeSave } from "./save.js";
 import {
   BAR_ORE, BENCH_SILVER, BOUND_BARS, BOUND_CAP, COPPER_PICK_COPPER, GOLD_PICK_GOLD, LAMP_COPPER, PICKS, PLATE_BARS, SIGNAL_GOLD, SMELT_QUEUE, SMELTER_COPPER, SMELTER_SILVER, STOREHOUSE_COPPER, WORKS_BARS, activeCamp, advanceSeal, advanceWorks, archiveEntries, bankOre, buildArchive, buildCopperLantern, buildPickaxeBench, buildSignalPost, buildSmelter, buildStorehouse, archiveGoal, campStatus, collectFirstGcoin, connectionStrip, copperGoal, craftCards, craftCopperPick, cutMapFocus, silverPickGoal, storehouseGoal, craftGoldPick, createGame, currentLamp, currentObjective, currentPick, dig, fastTravel, firstGcoinHeld, firstGcoinStatus, fitBoundSack, hasUnknownMaterial, lanternStep, mapMarkers, missionAct, missionBoard, move, openMysteries, openShaft, ownedMaps, packView, pullSmelter, signalStep, queueSmelt, regionState, restoreGame, returnToCamp, returnToPlace, sackCap, sackCount, setDeepCamp, setPlate, shaftFloor, shownDepth, smeltView, snapshot,

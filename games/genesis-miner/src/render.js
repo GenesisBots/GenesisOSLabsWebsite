@@ -1022,12 +1022,12 @@ function paintDoor(ctx, x, y, phase, sprites) {
 }
 
 function minerHeadroom(sprites) {
-  return spriteReady(sprites?.miner_holding_48) || spriteReady(sprites?.miner_empty_48) ? SPRITE / 2 : 0;
+  return spriteReady(sprites?.miner_holding_clean_48) || spriteReady(sprites?.miner_holding_48) || spriteReady(sprites?.miner_empty_48) ? SPRITE / 2 : 0;
 }
 
 function drawMiner(ctx, sprites, px, py, facing, pick) {
   const tier = pick === "founder" || pick === "gold" || pick === "silver" || pick === "copper" ? pick : "starter";
-  const hold = sprites?.miner_holding_48 || sprites?.[`miner_hold_${tier}`];
+  const hold = sprites?.miner_holding_clean_48 || sprites?.miner_holding_48 || sprites?.[`miner_hold_${tier}`];
   const body = sprites?.miner_empty_48;
   const pickArt = sprites?.[`pickaxe_${tier}`];
   if (spriteReady(hold) || (spriteReady(body) && spriteReady(pickArt))) {
@@ -1045,6 +1045,16 @@ function drawMiner(ctx, sprites, px, py, facing, pick) {
       if (!spriteReady(pickArt)) return;
       const pw = Math.max(14, Math.round((pickArt.naturalWidth || pickArt.width) * 0.55));
       const ph = Math.max(16, Math.round((pickArt.naturalHeight || pickArt.height) * 0.55));
+      // The raw pickaxe sprite faces the opposite way from the holding pose.
+      // Flip only the overlay so the handle meets the hand and the head sits by the shoulder.
+      if (typeof ctx.save === "function" && typeof ctx.translate === "function" && typeof ctx.scale === "function" && typeof ctx.restore === "function") {
+        ctx.save();
+        ctx.translate(ox + pw, oy);
+        ctx.scale(-1, 1);
+        ctx.drawImage(pickArt, 0, 0, pw, ph);
+        ctx.restore();
+        return;
+      }
       ctx.drawImage(pickArt, ox, oy, pw, ph);
     };
     if (flip && typeof ctx.save === "function") {
@@ -1052,11 +1062,11 @@ function drawMiner(ctx, sprites, px, py, facing, pick) {
       ctx.translate(mx + w, my);
       ctx.scale(-1, 1);
       ctx.drawImage(image, 0, 0, w, h);
-      paintPick(20, 8);
+      paintPick(24, 16);
       ctx.restore();
     } else {
       ctx.drawImage(image, mx, my, w, h);
-      paintPick(mx + 20, my + 8);
+      paintPick(mx + 24, my + 16);
     }
     return;
   }

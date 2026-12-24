@@ -54,6 +54,7 @@ export const CAMP_ART = [
   "camp_bench",
   "miner_empty_48",
   "miner_holding_48",
+  "miner_holding_clean_48",
   "miner_hold_starter",
   "miner_hold_copper",
   "miner_hold_silver",
