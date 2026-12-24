@@ -36,6 +36,12 @@
     .btn--play { min-height: 3.5rem; padding-inline: 2rem; font-size: 1.125rem; }
     .poster-frame { margin: 0; background: var(--brand-black); border: 1px solid var(--brand-blue); aspect-ratio: 1; width: 100%; justify-self: start; box-shadow: 0 28px 70px rgba(9, 83, 181, 0.35); }
     .poster-frame img { width: 100%; height: 100%; object-fit: contain; background: var(--brand-black); }
+    .shot-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem; margin-top: 1.125rem; }
+    #detail-shots { scroll-margin-top: 5.5rem; }
+    .shot-rail figure { margin: 0; }
+    .shot-rail img { width: 100%; aspect-ratio: 1920 / 1408; object-fit: contain; background: var(--brand-black); border: 1px solid var(--brand-blue); }
+    .shot-rail figcaption { margin-top: 0.5625rem; font-size: 0.875rem; font-weight: 700; }
+    .shot-note { margin: 0.4rem 0 0; color: var(--brand-white); font-size: 0.875rem; line-height: 1.45; }
     .beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
     .beat { border: 1px solid var(--brand-blue); padding: var(--space-4); min-height: 100%; }
     .beat h3 { margin: 0 0 var(--space-2); }
@@ -44,7 +50,7 @@
     .beat li + li { margin-top: 0.35rem; }
     .support-line { margin-top: var(--space-5); }
     @media (max-width: 800px) {
-      .arcade-stage .container, .beats { grid-template-columns: 1fr; }
+      .arcade-stage .container, .beats, .shot-rail { grid-template-columns: 1fr; }
       .poster-frame { width: min(100%, 24rem); justify-self: start; }
     }
   </style>
@@ -104,6 +110,23 @@
           <a class="btn btn--secondary" href="../../Arcade.html">Back to the arcade</a>
           <a class="btn btn--secondary" href="../../rewards/">Reward rules</a>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--black" aria-labelledby="detail-shots">
+    <div class="container">
+      <h2 id="detail-shots" class="section__title">Screenshots</h2>
+      <div class="shot-rail">
+        <figure>
+          <img src="UI/shots/developed-camp-artwork.png?v=pickaxe-runtime-20261224" width="1920" height="1408" alt="Genesis Miners developed Surface Camp at dusk, with the hoist, lit smelter, workshop, survey board, Archive holding the branded GCoin, and the miner with the current pickaxe.">
+          <figcaption>Developed Surface Camp</figcaption>
+          <p class="shot-note">Current playable Genesis Miners Surface Camp after the storehouse, smelter, and Archive are standing.</p>
+        </figure>
+        <figure>
+          <img src="UI/shots/underground-shaft-artwork.png?v=pickaxe-runtime-20261224" width="1920" height="1408" alt="Genesis Miners underground shaft with the current miner, starter pickaxe, timber ladder, copper ore, stone, and fog.">
+          <figcaption>Underground Shaft</figcaption>
+          <p class="shot-note">Current playable Genesis Miners shaft with the starter pickaxe, ladder, ore, and fog.</p>
+        </figure>
       </div>
     </div>
   </section>
