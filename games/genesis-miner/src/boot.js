@@ -1,6 +1,6 @@
 import { loadSprites } from "./assets.js";
 import { ANCIENT_PACK, MILESTONES, findsText, oreDiscoveryNotice } from "./discoveries.js";
-import { draw, MINE_ROWS, SURFACE_ROWS, VIEW_COLS } from "./render.js?v=mobile-scroll-pickaxe-20261224";
+import { draw, MINE_ROWS, SURFACE_ROWS, VIEW_COLS } from "./render.js?v=landscape-fit-20261226";
 import { inspectClaim, restoreBackup, writeSave } from "./save.js";
 import {
   BAR_ORE, BENCH_SILVER, BOUND_BARS, BOUND_CAP, COPPER_PICK_COPPER, GOLD_PICK_GOLD, LAMP_COPPER, PICKS, PLATE_BARS, SIGNAL_GOLD, SMELT_QUEUE, SMELTER_COPPER, SMELTER_SILVER, STOREHOUSE_COPPER, WORKS_BARS, activeCamp, advanceSeal, advanceWorks, archiveEntries, bankOre, buildArchive, buildCopperLantern, buildPickaxeBench, buildSignalPost, buildSmelter, buildStorehouse, archiveGoal, campStatus, collectFirstGcoin, connectionStrip, copperGoal, craftCards, craftCopperPick, cutMapFocus, silverPickGoal, storehouseGoal, craftGoldPick, createGame, currentLamp, currentObjective, currentPick, dig, fastTravel, firstGcoinHeld, firstGcoinStatus, fitBoundSack, hasUnknownMaterial, lanternStep, mapMarkers, missionAct, missionBoard, move, openMysteries, openShaft, ownedMaps, packView, pullSmelter, signalStep, queueSmelt, regionState, restoreGame, returnToCamp, returnToPlace, sackCap, sackCount, setDeepCamp, setPlate, shaftFloor, shownDepth, smeltView, snapshot,
@@ -148,6 +148,18 @@ function persist() {
   paint();
 }
 
+function landscapeShaftLimit() {
+  const shortLandscape = window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
+  if (!shortLandscape) return parseFloat(getComputedStyle(canvas).maxHeight);
+  const bezel = canvas.parentElement;
+  const padStyle = bezel ? getComputedStyle(bezel) : null;
+  const padY = padStyle ? (parseFloat(padStyle.paddingTop) || 0) + (parseFloat(padStyle.paddingBottom) || 0) : 0;
+  const viewport = window.visualViewport;
+  const viewBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+  const bezelTop = bezel ? bezel.getBoundingClientRect().top : 0;
+  return Math.max(96, viewBottom - bezelTop - padY - 4);
+}
+
 function fitShaft() {
   const atSurface = game.player.row === 0;
   const rows = atSurface ? SURFACE_ROWS : MINE_ROWS;
@@ -159,7 +171,7 @@ function fitShaft() {
   const padStyle = bezel ? getComputedStyle(bezel) : null;
   const pad = padStyle ? (parseFloat(padStyle.paddingLeft) || 0) + (parseFloat(padStyle.paddingRight) || 0) : 0;
   const maxWidth = Math.max(160, (bezel?.clientWidth || canvas.width) - pad);
-  const limit = parseFloat(getComputedStyle(canvas).maxHeight);
+  const limit = landscapeShaftLimit();
   let scale = maxWidth / canvas.width;
   if (Number.isFinite(limit) && limit > 0) scale = Math.min(scale, limit / canvas.height);
   if (scale >= 1) scale = Math.floor(scale);
@@ -1954,6 +1966,9 @@ document.querySelectorAll("[data-sheet]").forEach((button) => {
 });
 
 window.addEventListener("resize", paint);
+window.addEventListener("orientationchange", paint);
+window.visualViewport?.addEventListener("resize", paint);
+window.visualViewport?.addEventListener("scroll", paint);
 
 for (const image of Object.values(sprites)) image.addEventListener("load", paint);
 renderDoor();

@@ -732,6 +732,9 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
     flex-direction: column;
     min-height: 100dvh;
     height: 100dvh;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
   }
   #miner {
     grid-template-columns: minmax(0, 1.35fr) minmax(250px, 340px);
@@ -745,13 +748,31 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
     padding: 4px 0;
     overflow: hidden;
     grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
   }
-  .screen { min-height: 0; overflow: hidden; }
-  .marquee { margin: 0 0 4px; padding: 4px 8px; }
+  .screen {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+  }
+  .marquee { margin: 0 0 4px; padding: 4px 8px; flex: 0 0 auto; }
   h1 { font-size: 18px; letter-spacing: 0.08em; }
   .brand { display: none; }
-  .screen { padding: 6px; }
-  #shaft { max-height: calc(100dvh - 70px); }
+  .bezel {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 6px;
+    align-items: center;
+  }
+  #shaft {
+    max-width: 100%;
+    max-height: none;
+    width: auto;
+    height: auto;
+  }
   #camp {
     min-height: 0;
     max-height: 100%;
