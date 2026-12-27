@@ -68,6 +68,8 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.title-short { display: none; }
+
 .bezel {
   display: flex;
   justify-content: center;
@@ -758,9 +760,26 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
     flex-direction: column;
     padding: 6px;
   }
-  .marquee { margin: 0 0 4px; padding: 4px 8px; flex: 0 0 auto; }
-  h1 { font-size: 18px; letter-spacing: 0.08em; }
+  .marquee {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    padding: 2px 8px;
+    flex: 0 0 auto;
+    min-height: 28px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
   .brand { display: none; }
+  .title-short { display: none; }
   .bezel {
     flex: 1 1 auto;
     min-height: 0;
@@ -817,6 +836,12 @@ button.primary:disabled { color: #1a1208; background: #8a7344; }
   }
   button { min-height: 44px; padding: 2px 4px; font-size: 12px; }
   .pad .dig { min-height: 44px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 780px) {
+  h1 { font-size: 12px; letter-spacing: 0.03em; }
+  .title-full { display: none; }
+  .title-short { display: inline; }
 }
 
 #reward-offer[hidden] { display: none !important; }

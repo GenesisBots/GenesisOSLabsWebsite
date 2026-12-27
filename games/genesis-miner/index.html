@@ -7,11 +7,29 @@
   <meta name="description" content="Genesis Miners: The Forgotten Path Beta. Dig the claim, bank the ore, and explore the ruins." />
   <link rel="canonical" href="https://genesisoslabs.com/games/genesis-miner/" />
   <link rel="icon" href="./UI/cabinet.jpg?v=fp1" />
-  <link rel="stylesheet" href="./src/game.css?v=landscape-fit-20261226" />
+  <link rel="stylesheet" href="./src/game.css?v=landscape-frame-20261227" />
   <script src="/runtime/arcade-telemetry.js"></script>
   <style>
     .arcade-return { margin: 0; padding: 10px 16px 0; font: 700 14px "Iowan Old Style", Palatino, Georgia, serif; }
     .arcade-return a { color: #e8c36a; display: inline-flex; align-items: center; min-height: 44px; }
+    .arcade-return-compact { display: none; }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .arcade-return { display: none; }
+      .arcade-return-compact {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 8px;
+        color: #e8c36a;
+        font: 700 12px "Iowan Old Style", Palatino, Georgia, serif;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .marquee { min-height: 44px; }
+    }
   </style>
 </head>
 <body>
@@ -20,7 +38,11 @@
     <section class="screen">
       <header class="marquee">
         <p class="brand">Genesis Arcade</p>
-        <h1>Genesis Miners: The Forgotten Path</h1>
+        <a class="arcade-return-compact" href="../../Arcade.html">Back to Arcade</a>
+        <h1 aria-label="Genesis Miners: The Forgotten Path">
+          <span class="title-full">Genesis Miners: The Forgotten Path</span>
+          <span class="title-short" aria-hidden="true">Genesis Miners</span>
+        </h1>
       </header>
       <section id="door" class="door-panel" aria-labelledby="door-title">
         <h2 id="door-title">The claim</h2>
@@ -301,7 +323,7 @@
   </div>
   <script type="module">
     import { h as boot } from "../../runtime/launch-gate.js";
-    boot("genesisminer", () => import("./src/boot.js?v=landscape-fit-20261226"));
+    boot("genesisminer", () => import("./src/boot.js?v=landscape-frame-20261227"));
   </script>
 </body>
 </html>

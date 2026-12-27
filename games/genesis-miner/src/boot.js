@@ -148,16 +148,38 @@ function persist() {
   paint();
 }
 
+function isShortLandscape() {
+  return window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
+}
+
+function bezelContentBox(bezel) {
+  if (!bezel) {
+    return { width: canvas.width, height: canvas.height, top: 0, left: 0 };
+  }
+  const style = getComputedStyle(bezel);
+  const padLeft = parseFloat(style.paddingLeft) || 0;
+  const padRight = parseFloat(style.paddingRight) || 0;
+  const padTop = parseFloat(style.paddingTop) || 0;
+  const padBottom = parseFloat(style.paddingBottom) || 0;
+  const borderLeft = parseFloat(style.borderLeftWidth) || 0;
+  const borderTop = parseFloat(style.borderTopWidth) || 0;
+  const rect = bezel.getBoundingClientRect();
+  return {
+    width: Math.max(0, bezel.clientWidth - padLeft - padRight),
+    height: Math.max(0, bezel.clientHeight - padTop - padBottom),
+    top: rect.top + borderTop + padTop,
+    left: rect.left + borderLeft + padLeft,
+  };
+}
+
 function landscapeShaftLimit() {
-  const shortLandscape = window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
-  if (!shortLandscape) return parseFloat(getComputedStyle(canvas).maxHeight);
-  const bezel = canvas.parentElement;
-  const padStyle = bezel ? getComputedStyle(bezel) : null;
-  const padY = padStyle ? (parseFloat(padStyle.paddingTop) || 0) + (parseFloat(padStyle.paddingBottom) || 0) : 0;
+  if (!isShortLandscape()) return parseFloat(getComputedStyle(canvas).maxHeight);
+  const box = bezelContentBox(canvas.parentElement);
   const viewport = window.visualViewport;
   const viewBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
-  const bezelTop = bezel ? bezel.getBoundingClientRect().top : 0;
-  return Math.max(96, viewBottom - bezelTop - padY - 4);
+  const visible = Math.max(0, viewBottom - box.top);
+  const innerHeight = box.height > 0 ? box.height : visible;
+  return Math.max(32, Math.min(innerHeight, visible));
 }
 
 function fitShaft() {
@@ -168,15 +190,29 @@ function fitShaft() {
   if (canvas.width !== width) canvas.width = width;
   if (canvas.height !== height) canvas.height = height;
   const bezel = canvas.parentElement;
+  const shortLandscape = isShortLandscape();
+  const box = bezelContentBox(bezel);
   const padStyle = bezel ? getComputedStyle(bezel) : null;
   const pad = padStyle ? (parseFloat(padStyle.paddingLeft) || 0) + (parseFloat(padStyle.paddingRight) || 0) : 0;
-  const maxWidth = Math.max(160, (bezel?.clientWidth || canvas.width) - pad);
+  const maxWidth = shortLandscape
+    ? Math.max(32, box.width)
+    : Math.max(160, (bezel?.clientWidth || canvas.width) - pad);
   const limit = landscapeShaftLimit();
   let scale = maxWidth / canvas.width;
   if (Number.isFinite(limit) && limit > 0) scale = Math.min(scale, limit / canvas.height);
   if (scale >= 1) scale = Math.floor(scale);
-  const cssWidth = Math.max(32, Math.round(canvas.width * scale));
-  const cssHeight = Math.max(32, Math.round(canvas.height * (cssWidth / canvas.width)));
+  let cssWidth = Math.max(32, Math.round(canvas.width * scale));
+  let cssHeight = Math.max(32, Math.round(canvas.height * (cssWidth / canvas.width)));
+  if (shortLandscape) {
+    if (cssWidth > maxWidth) {
+      cssWidth = Math.max(32, Math.floor(maxWidth));
+      cssHeight = Math.max(32, Math.round(canvas.height * (cssWidth / canvas.width)));
+    }
+    if (Number.isFinite(limit) && cssHeight > limit) {
+      cssHeight = Math.max(32, Math.floor(limit));
+      cssWidth = Math.max(32, Math.round(canvas.width * (cssHeight / canvas.height)));
+    }
+  }
   canvas.style.width = `${cssWidth}px`;
   canvas.style.height = `${cssHeight}px`;
   canvas.style.aspectRatio = `${canvas.width} / ${canvas.height}`;
